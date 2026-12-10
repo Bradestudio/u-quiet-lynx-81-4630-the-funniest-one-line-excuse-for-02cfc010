@@ -18,6 +18,8 @@ def main():
         raise SystemExit("entry must be non-blank with no leading/trailing whitespace")
     if "\n" in line or "\r" in line:
         raise SystemExit("entry must be a single line")
+    if any(ord(ch) < 32 or ord(ch) == 127 for ch in line):
+        raise SystemExit("entry must not contain control characters")
     if not 1 <= len(line) <= 120:
         raise SystemExit("entry must be 1-120 characters")
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
